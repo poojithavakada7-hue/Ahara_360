@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#237b57" />
+  <title>Ahara360 — Your health, in balance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Ahara360 home">
+        <span class="brand-mark">a<span>+</span></span>
+        <span><strong>ahara<span>360</span></strong><small>WELLNESS, IN BALANCE</small></span>
+      </a>
+      <div class="profile-mini">
+        <div class="avatar">PV</div>
+        <div><strong>Poojitha</strong><small>Personal wellness</small></div>
+        <button class="dots" aria-label="Profile options">···</button>
+      </div>
+      <nav class="nav-menu" aria-label="Main navigation">
+        <p class="nav-label">WORKSPACE</p>
+        <button class="nav-link active" data-page="overview"><span>▦</span> Overview</button>
+        <button class="nav-link" data-page="nutrition"><span>◉</span> Nutrition</button>
+        <button class="nav-link" data-page="meal-planner"><span>▤</span> Meal planner</button>
+        <button class="nav-link" data-page="food-tracker"><span>♧</span> Food tracker</button>
+        <p class="nav-label">HEALTH</p>
+        <button class="nav-link" data-page="medicines"><span>✚</span> Medicines <i class="nav-count">2</i></button>
+        <button class="nav-link" data-page="medical-records"><span>▣</span> Medical records</button>
+        <button class="nav-link" data-page="health-history"><span>◷</span> Health history</button>
+        <button class="nav-link" data-page="activity"><span>⌁</span> Activity & sleep</button>
+        <p class="nav-label">PERSONAL</p>
+        <button class="nav-link" data-page="appointments"><span>▦</span> Appointments</button>
+        <button class="nav-link" data-page="ahara-ai"><span>✧</span> Ahara AI <b class="new-tag">NEW</b></button>
+        <button class="nav-link" data-page="analytics"><span>▥</span> Analytics</button>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-icon">✦</span><strong>Need a little help?</strong><p>Your wellness journey is better with guidance.</p><button data-page="ahara-ai">Ask Ahara AI <span>→</span></button></div>
+        <div class="sidebar-foot"><span class="status-dot"></span> Your health space is private</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuToggle" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div>
+        <div class="top-actions">
+          <div class="date-chip"><span>◷</span><span id="todayLabel">Today</span></div>
+          <button class="icon-button notification-button" id="notificationBtn" aria-label="Notifications">♧<i></i></button>
+          <div class="top-avatar">PV</div>
+        </div>
+      </header>
+
+      <section class="page active-page" id="page-overview">
+        <div class="welcome-row">
+          <div><p class="eyebrow">TUESDAY, YOUR WELLNESS CHECK-IN</p><h1>Good evening, Poojitha <span class="wave">✦</span></h1><p class="subheading">A little progress each day adds up. Here's your health at a glance.</p></div>
+          <button class="primary-btn" data-page="meal-planner"><span>＋</span> Plan my day</button>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-copy"><span class="hero-kicker">YOUR DAILY WELLNESS</span><h2>You're building<br>healthier habits.</h2><p>You've reached <strong>68%</strong> of your daily nutrition goals. Keep your momentum going!</p><button class="light-btn" data-page="nutrition">View nutrition report <span>→</span></button></div>
+          <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="leaf leaf-one"></div><div class="leaf leaf-two"></div><div class="bowl"><div class="bowl-food"></div></div><div class="hero-spark spark-one">✳</div><div class="hero-spark spark-two">✦</div></div>
+          <div class="hero-progress"><div class="ring"><div><strong>68%</strong><small>DAILY SCORE</small></div></div></div>
+        </div>
+
+        <div class="section-heading"><div><h2>Your daily snapshot</h2><p>Monday, 24 November 2026</p></div><button class="text-btn" data-page="analytics">See insights <span>→</span></button></div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon green">◉</span><span class="trend positive">↑ 8%</span></div><p>Calories consumed</p><div class="stat-value">1,420 <small>/ 2,100 kcal</small></div><div class="progress-track"><span style="width:68%"></span></div><small class="stat-foot">680 kcal remaining</small></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon orange">♧</span><span class="trend neutral">On track</span></div><p>Water intake</p><div class="stat-value" id="waterValue">1.5 <small>/ 2.5 L</small></div><div class="water-drops" id="waterDrops"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span><span></span></div><button class="mini-action" id="addWater">＋ Add a glass</button></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon purple">⌁</span><span class="trend positive">↑ 12%</span></div><p>Steps today</p><div class="stat-value">6,240 <small>/ 8,000</small></div><div class="progress-track purple-track"><span style="width:78%"></span></div><small class="stat-foot">1,760 steps to go</small></article>
+          <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">♡</span><span class="trend positive">Healthy</span></div><p>Current BMI</p><div class="stat-value">22.8 <small>kg/m²</small></div><div class="bmi-scale"><span></span><span class="active"></span><span></span><span></span></div><small class="stat-foot">Within the healthy range*</small></article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel nutrition-panel">
+            <div class="panel-heading"><div><h3>Nutrition breakdown</h3><p>Today's macronutrient intake</p></div><button class="more-btn" aria-label="More options">···</button></div>
+            <div class="macro-layout"><div class="donut-wrap"><div class="donut"><div class="donut-center"><strong>1,420</strong><small>kcal eaten</small></div></div></div><div class="macro-list">
+              <div class="macro-item"><span class="macro-dot protein"></span><div><strong>Protein</strong><small>68g of 100g</small></div><b>68%</b></div>
+              <div class="macro-item"><span class="macro-dot carbs"></span><div><strong>Carbs</strong><small>156g of 230g</small></div><b>68%</b></div>
+              <div class="macro-item"><span class="macro-dot fats"></span><div><strong>Healthy fats</strong><small>42g of 70g</small></div><b>60%</b></div>
+            </div></div>
+            <div class="panel-bottom-note"><span>✦</span> You're doing well! Add a protein-rich snack to balance your day.</div>
+          </section>
+          <section class="panel meals-panel">
+            <div class="panel-heading"><div><h3>Today's meals</h3><p>Your daily meal timeline</p></div><button class="text-btn" data-page="meal-planner">View plan →</button></div>
+            <div class="meal-list">
+              <div class="meal-row"><div class="meal-emoji breakfast">☀</div><div class="meal-info"><strong>Breakfast</strong><small>Oats, banana & almonds</small></div><div class="meal-kcal">340 <small>kcal</small></div><span class="checkmark">✓</span></div>
+              <div class="meal-row"><div class="meal-emoji lunch">🥗</div><div class="meal-info"><strong>Lunch</strong><small>Brown rice, dal & salad</small></div><div class="meal-kcal">520 <small>kcal</small></div><span class="checkmark">✓</span></div>
+              <div class="meal-row"><div class="meal-emoji snack">☕</div><div class="meal-info"><strong>Evening snack</strong><small>Roasted chana & green tea</small></div><div class="meal-kcal">180 <small>kcal</small></div><span class="checkmark pending">·</span></div>
+              <div class="meal-row"><div class="meal-emoji dinner">☾</div><div class="meal-info"><strong>Dinner</strong><small>Not logged yet</small></div><div class="meal-kcal muted">— <small>kcal</small></div><button class="add-meal" data-page="food-tracker">＋</button></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="content-grid lower-grid">
+          <section class="panel reminders-panel">
+            <div class="panel-heading"><div><h3>Coming up</h3><p>Your reminders for today</p></div><button class="text-btn" data-page="medicines">See all →</button></div>
+            <div class="reminder-row"><span class="reminder-symbol medicine-symbol">✚</span><div><strong>Vitamin D3</strong><small>1 tablet · After dinner</small></div><span class="time-pill">8:00 PM</span></div>
+            <div class="reminder-row"><span class="reminder-symbol water-symbol">♧</span><div><strong>Drink some water</strong><small>Stay hydrated through the evening</small></div><span class="time-pill">8:30 PM</span></div>
+            <div class="reminder-row"><span class="reminder-symbol calendar-symbol">▦</span><div><strong>Nutritionist follow-up</strong><small>Dr. Ananya Rao · Video consultation</small></div><span class="time-pill">Tomorrow</span></div>
+          </section>
+          <section class="panel insight-panel"><div class="insight-icon">✧</div><span class="insight-label">A LITTLE INSIGHT FOR YOU</span><h3>Small steps, big impact.</h3><p>Pairing your meals with fiber-rich vegetables can help you feel fuller and support steady energy throughout the day.</p><button class="text-btn" data-page="ahara-ai">Explore with Ahara AI <span>→</span></button><small class="disclaimer">General wellness information, not a medical diagnosis.</small></section>
+        </div>
+        <p class="page-disclaimer">*BMI is a screening measure and is not a medical diagnosis. Sample data shown for demonstration.</p>
+      </section>
+
+      <section class="page" id="page-nutrition"><div class="page-title"><p class="eyebrow">YOUR FOOD, YOUR BALANCE</p><h1>Nutrition overview</h1><p class="subheading">Understand your daily nourishment and make every meal count.</p></div><div class="stat-grid compact-stats"><article class="stat-card"><p>Daily calorie goal</p><div class="stat-value">2,100 <small>kcal</small></div><small class="stat-foot">680 kcal remaining today</small></article><article class="stat-card"><p>Protein</p><div class="stat-value">68 <small>/ 100g</small></div><div class="progress-track"><span style="width:68%"></span></div></article><article class="stat-card"><p>Carbohydrates</p><div class="stat-value">156 <small>/ 230g</small></div><div class="progress-track"><span style="width:68%"></span></div></article><article class="stat-card"><p>Fiber</p><div class="stat-value">18 <small>/ 28g</small></div><div class="progress-track"><span style="width:64%"></span></div></article></div><div class="panel wide-panel"><h3>Nutrition habits</h3><p class="muted">A balanced plate includes a variety of foods. Your targets are illustrative and should be personalized with a qualified professional.</p><div class="habit-list"><div><span>🥬</span><strong>Vegetables & fruits</strong><small>Try adding one more serving today.</small></div><div><span>🥜</span><strong>Protein-rich foods</strong><small>Include dal, beans, curd, eggs or tofu.</small></div><div><span>🌾</span><strong>Whole grains</strong><small>Choose whole grains when practical.</small></div></div></div></section>
+
+      <section class="page" id="page-meal-planner"><div class="page-title"><p class="eyebrow">PLAN AHEAD, EAT WELL</p><h1>Meal planner</h1><p class="subheading">A simple sample day of nourishing Indian meals.</p></div><div class="panel wide-panel"><div class="panel-heading"><div><h3>Your daily meal plan</h3><p>Monday · Sample plan</p></div><button class="primary-btn small" id="shuffleMeals">↻ Refresh ideas</button></div><div id="plannedMeals" class="planned-meals"><div><span>☀</span><section><b>Breakfast</b><strong>Vegetable poha + plain curd</strong><small>Approx. 350 kcal · Add seasonal fruit</small></section></div><div><span>🥗</span><section><b>Lunch</b><strong>Brown rice + moong dal + cucumber salad</strong><small>Approx. 520 kcal · Balanced and satisfying</small></section></div><div><span>☕</span><section><b>Evening snack</b><strong>Roasted chana + buttermilk</strong><small>Approx. 180 kcal · Protein and fiber</small></section></div><div><span>☾</span><section><b>Dinner</b><strong>2 phulkas + paneer bhurji + vegetables</strong><small>Approx. 480 kcal · Adjust portions to your needs</small></section></div></div></div></section>
+
+      <section class="page" id="page-food-tracker"><div class="page-title"><p class="eyebrow">MAKE EVERY BITE COUNT</p><h1>Food tracker</h1><p class="subheading">Log meals and keep an eye on your daily intake.</p></div><div class="panel wide-panel"><h3>Log a food item</h3><form id="foodForm" class="inline-form"><label>Food name<input id="foodName" required placeholder="e.g. Idli with sambar"></label><label>Calories (kcal)<input id="foodCalories" type="number" min="0" max="5000" required placeholder="e.g. 250"></label><label>Meal<select id="foodMeal"><option>Breakfast</option><option>Lunch</option><option>Snack</option><option>Dinner</option></select></label><button class="primary-btn" type="submit">＋ Add food</button></form><div class="section-heading inner-heading"><div><h3>Recently logged</h3><p>Your food entries in this session</p></div></div><div id="foodEntries" class="entry-list"><p class="empty-state">No additional foods logged yet. Add your first item above.</p></div></div></section>
+
+      <section class="page" id="page-medicines"><div class="page-title"><p class="eyebrow">STAY ON TOP OF YOUR ROUTINE</p><h1>Medicine reminders</h1><p class="subheading">Keep track of medicines and schedules entered by you or prescribed by your healthcare professional.</p></div><div class="panel wide-panel"><div class="panel-heading"><div><h3>Today's schedule</h3><p>Demo reminders · Update with your prescribed instructions</p></div><button class="primary-btn small" id="addMedicineBtn">＋ Add medicine</button></div><div id="medicineList" class="medicine-list"><div class="medicine-row"><span class="medicine-icon">✚</span><div><strong>Vitamin D3</strong><small>1 tablet · After dinner · 8:00 PM</small></div><span class="dose-status">Pending</span><button class="outline-btn dose-action">Mark taken</button></div><div class="medicine-row"><span class="medicine-icon">✚</span><div><strong>Prescription medicine</strong><small>As entered by you · 9:00 PM</small></div><span class="dose-status">Pending</span><button class="outline-btn dose-action">Mark taken</button></div></div><p class="notice">Ahara360 does not prescribe medicines or suggest dosage changes. Follow your prescription and consult your healthcare professional with questions.</p></div></section>
+
+      <section class="page" id="page-medical-records"><div class="page-title"><p class="eyebrow">YOUR RECORDS, IN ONE PLACE</p><h1>Medical records</h1><p class="subheading">A private place to organize your health documents.</p></div><div class="panel wide-panel"><h3>Add a report (demo only)</h3><form id="reportForm" class="inline-form"><label>Report title<input id="reportTitle" required placeholder="e.g. Annual blood test"></label><label>Category<select id="reportCategory"><option>Blood test</option><option>Prescription</option><option>Imaging</option><option>Vaccination</option><option>Other</option></select></label><label>Report date<input id="reportDate" type="date" required></label><button class="primary-btn" type="submit">＋ Add record</button></form><div class="section-heading inner-heading"><div><h3>Recent records</h3><p>Sample and session records</p></div></div><div id="reportEntries" class="record-list"><div class="record-row"><span class="file-icon">PDF</span><div><strong>Annual health check-up</strong><small>Blood test · 12 Oct 2026</small></div><span class="record-tag">Sample</span></div><div class="record-row"><span class="file-icon image-file">IMG</span><div><strong>Vaccination record</strong><small>Vaccination · 03 Aug 2026</small></div><span class="record-tag">Sample</span></div></div><p class="notice">This static prototype does not upload or securely store medical files. Do not enter real sensitive health information here.</p></div></section>
+
+      <section class="page" id="page-health-history"><div class="page-title"><p class="eyebrow">YOUR HEALTH JOURNEY</p><h1>Health history</h1><p class="subheading">A simple timeline of important wellness milestones.</p></div><div class="panel wide-panel"><div class="timeline"><div><i></i><small>12 OCT 2026</small><strong>Annual health check-up</strong><p>Routine check-up record added.</p></div><div><i></i><small>03 AUG 2026</small><strong>Vaccination record</strong><p>Vaccination details recorded.</p></div><div><i></i><small>18 MAY 2026</small><strong>Wellness consultation</strong><p>General nutrition consultation.</p></div></div><p class="notice">Add only information you are comfortable storing in this local demo. This is not a medical record system.</p></div></section>
+
+      <section class="page" id="page-activity"><div class="page-title"><p class="eyebrow">MOVE, REST, REPEAT</p><h1>Activity & sleep</h1><p class="subheading">Notice your everyday movement and recovery patterns.</p></div><div class="stat-grid compact-stats"><article class="stat-card"><span class="stat-icon purple">⌁</span><p>Steps today</p><div class="stat-value">6,240 <small>steps</small></div><div class="progress-track purple-track"><span style="width:78%"></span></div></article><article class="stat-card"><span class="stat-icon blue">☾</span><p>Sleep last night</p><div class="stat-value">7.2 <small>hours</small></div><small class="stat-foot">Sample tracking data</small></article><article class="stat-card"><span class="stat-icon green">♡</span><p>Active minutes</p><div class="stat-value">34 <small>min</small></div><small class="stat-foot">A little movement matters</small></article></div></section>
+
+      <section class="page" id="page-appointments"><div class="page-title"><p class="eyebrow">CARE THAT FITS YOUR LIFE</p><h1>Appointments</h1><p class="subheading">Keep upcoming consultations close at hand.</p></div><div class="panel wide-panel"><div class="appointment-card"><div class="appointment-date"><strong>25</strong><small>NOV</small></div><div><strong>Nutritionist follow-up</strong><p>Dr. Ananya Rao · Video consultation</p><small>Wednesday, 11:30 AM</small></div><span class="appointment-state">Upcoming</span></div><div class="appointment-card"><div class="appointment-date muted-date"><strong>12</strong><small>OCT</small></div><div><strong>Annual health check-up</strong><p>General wellness review</p><small>Monday, 10:00 AM</small></div><span class="record-tag">Completed</span></div><p class="notice">Appointment details are sample content. Booking and video consultations are not connected in this prototype.</p></div></section>
+
+      <section class="page" id="page-ahara-ai"><div class="page-title"><p class="eyebrow">A FRIENDLY WELLNESS COMPANION</p><h1>Meet Ahara AI <span class="ai-spark">✧</span></h1><p class="subheading">Ask general questions about food, nutrition and healthy habits.</p></div><div class="panel chat-panel"><div class="chat-head"><div class="ai-avatar">✧</div><div><strong>Ahara AI</strong><small><span class="status-dot"></span> Demo assistant · General wellness</small></div></div><div class="chat-messages" id="chatMessages"><div class="chat-bubble bot">Hi Poojitha! 🌿 I'm Ahara AI. I can help explain nutrition basics, explore meal ideas or share general healthy-habit tips. What would you like to know?</div></div><div class="suggestions"><button class="suggestion">High-fiber Indian snacks</button><button class="suggestion">Easy balanced breakfast ideas</button><button class="suggestion">How much water should I drink?</button></div><form id="chatForm" class="chat-input"><input id="chatText" placeholder="Ask me about nutrition..." autocomplete="off" required><button type="submit" aria-label="Send message">↑</button></form><p class="chat-disclaimer">Ahara AI demo responses are predefined and are not medical advice. It cannot diagnose conditions or prescribe medicines.</p></div></section>
+
+      <section class="page" id="page-analytics"><div class="page-title"><p class="eyebrow">SEE YOUR MOMENTUM</p><h1>Health analytics</h1><p class="subheading">A snapshot of sample wellness trends.</p></div><div class="panel wide-panel"><div class="panel-heading"><div><h3>Weekly calorie intake</h3><p>Illustrative daily totals</p></div><span class="trend positive">↑ 5% this week</span></div><div class="bar-chart"><div style="--bar:54%"><i></i><small>Mon</small></div><div style="--bar:72%"><i></i><small>Tue</small></div><div style="--bar:62%"><i></i><small>Wed</small></div><div style="--bar:85%"><i></i><small>Thu</small></div><div style="--bar:68%"><i></i><small>Fri</small></div><div style="--bar:78%"><i></i><small>Sat</small></div><div style="--bar:45%"><i></i><small>Sun</small></div></div><div class="chart-legend"><span></span> Calories consumed</div><p class="notice">Charts use illustrative sample data. Connect a secure data source to calculate real trends.</p></div></section>
+
+      <section class="page" id="page-settings"><div class="page-title"><p class="eyebrow">MAKE IT YOURS</p><h1>Settings</h1><p class="subheading">Manage your preferences for this demo experience.</p></div><div class="panel wide-panel settings-list"><div><div><strong>Daily water goal</strong><small>Set a personal hydration target</small></div><select id="waterGoal"><option value="2">2.0 litres</option><option value="2.5" selected>2.5 litres</option><option value="3">3.0 litres</option></select></div><div><div><strong>Meal reminders</strong><small>Demo preference toggle</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div><div><div><strong>Medicine reminders</strong><small>Only for schedules you enter</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div><div><div><strong>Privacy notice</strong><small>Local demo data is stored only in this browser where supported.</small></div><span class="privacy-pill">Local demo</span></div><button class="outline-btn" id="clearDemo">Clear demo session data</button></div></section>
+
+      <footer class="main-footer"><span>© 2026 Ahara360</span><span>Carefully designed for everyday wellbeing <b>✦</b></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
